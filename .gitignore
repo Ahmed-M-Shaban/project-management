@@ -1,0 +1,9 @@
+client/node_modules
+client/.env
+client/.next
+
+server/node_modules
+server/dist
+server/.env
+server/generated
+server/generated/prisma
