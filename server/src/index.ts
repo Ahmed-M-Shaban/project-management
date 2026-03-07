@@ -13,6 +13,9 @@ import taskRoutes from "./routes/taskRoutes";
 import searchRoutes from "./routes/searchRoutes";
 import userRoutes from "./routes/userRoutes";
 import teamRoutes from "./routes/teamRoutes";
+import { clerkAuth } from "./middleware/clerkAuth";
+import { createUser } from "./controllers/userController";
+import { prisma } from "../lib/prisma";
 
 /* CONFIGURATIONS */
 dotenv.config();
@@ -30,6 +33,8 @@ app.get("/", (req, res) => {
   res.send("This is home route.");
 });
 
+app.post("/webhook/clerk", createUser);
+app.use(clerkAuth);
 app.use("/projects", projectRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/search", searchRoutes);
@@ -49,7 +54,7 @@ app.use(
 );
 
 /* SERVER */
-const port = process.env.PORT || 8000;
-app.listen(port, () => {
+const port = Number(process.env.PORT) || 8000;
+app.listen(port, "0.0.0.0", () => {
   console.log(`Server is running on port ${port}`);
 });

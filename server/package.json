@@ -28,6 +28,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@clerk/backend": "^3.0.1",
     "@prisma/adapter-pg": "^7.4.1",
     "@prisma/client": "^7.4.1",
     "body-parser": "^2.2.2",
@@ -36,6 +37,7 @@
     "express": "^5.2.1",
     "helmet": "^8.1.0",
     "morgan": "^1.10.1",
-    "pg": "^8.19.0"
+    "pg": "^8.19.0",
+    "svix": "^1.86.0"
   }
 }

@@ -15,13 +15,10 @@ import {
   YAxis,
   PieChart,
   Pie,
-  Cell,
-  Sector,
-  PieSectorShapeProps,
-  LegendPayload,
 } from "recharts";
 import { DataGrid } from "@mui/x-data-grid";
 import { dataGridClassNames, dataGridSxStyles } from "../lib/utils";
+import LoadingSpinner from "@/components/Loading";
 
 const tasksColumns: GridColDef[] = [
   { field: "title", headerName: "Title", width: 200 },
@@ -47,7 +44,7 @@ const HomePage = () => {
   } = useGetProjectsQuery();
   const isDarkMode = useAppSelector((state) => state.global.isDarkMode);
 
-  if (isTasksLoading || isProjectsLoading) return <div>Loading...</div>;
+  if (isTasksLoading || isProjectsLoading) return <LoadingSpinner />;
   if (tasksError || projectsError) return <div>Error while fetching data</div>;
 
   const priorityCount = tasks?.reduce(
@@ -97,7 +94,7 @@ const HomePage = () => {
       };
 
   return (
-    <div className="container h-full w-[100%] bg-gray-100 bg-transparent p-8">
+    <div className="container h-full w-full bg-transparent p-8">
       <Header name="Project Management Dashboard" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="dark:bg-dark-secondary rounded-lg bg-white p-4 shadow">

@@ -6,6 +6,7 @@ import React, { useMemo, useState } from "react";
 import { DisplayOption, Gantt, ViewMode } from "gantt-task-react";
 import Header from "@/components/Header";
 import "gantt-task-react/dist/index.css";
+import LoadingSpinner from "@/components/Loading";
 
 type TaskTypeItems = "task" | "milestone" | "project";
 
@@ -41,7 +42,7 @@ const TimelineView = () => {
     }));
   };
 
-  if (isLoading) return <div>Loading....</div>;
+  if (isLoading) return <LoadingSpinner />;
   if (isError || !projects)
     return <div>An error occurred while fetching projects</div>;
 

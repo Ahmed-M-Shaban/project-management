@@ -1,3 +1,4 @@
+import { getToken } from "@clerk/nextjs";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export enum Status {
@@ -18,10 +19,23 @@ export enum Priority {
 export const api = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_BASE_URL,
+    prepareHeaders: async (headers) => {
+      const token = await getToken();
+
+      if (token) {
+        headers.set("Authorization", `Bearer ${token}`);
+      }
+
+      return headers;
+    },
   }),
   reducerPath: "api",
   tagTypes: ["Projects", "Tasks", "Users", "Teams"],
   endpoints: (build) => ({
+    getAuthUser: build.query<User, void>({
+      query: () => "users/auth",
+    }),
+
     getProjects: build.query<Project[], void>({
       query: () => "/projects",
       providesTags: ["Projects"],
@@ -99,4 +113,5 @@ export const {
   useGetUsersQuery,
   useGetTeamsQuery,
   useGetTasksByUserQuery,
+  useGetAuthUserQuery,
 } = api;

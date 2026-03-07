@@ -1,6 +1,9 @@
 import { useAppDispatch, useAppSelector } from "@/app/redux";
 import { setIsDarkMode, setIsSidebarCollapsed } from "@/state";
-import { Menu, Moon, Search, Settings, Sun } from "lucide-react";
+import { useGetAuthUserQuery } from "@/state/api";
+import { SignOutButton } from "@clerk/nextjs";
+import { Menu, Moon, Search, Settings, Sun, User } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 const Navbar = () => {
@@ -10,6 +13,10 @@ const Navbar = () => {
   );
 
   const isDarkMode = useAppSelector((state) => state.global.isDarkMode);
+
+  const { data: currentUser } = useGetAuthUserQuery();
+
+  if (!currentUser) return null;
 
   return (
     <div className="flex items-center justify-between bg-white px-4 py-3 dark:bg-black">
@@ -59,6 +66,29 @@ const Navbar = () => {
           <Settings className="h-6 w-6 cursor-pointer dark:text-white" />
         </Link>
         <div className="mr-5 ml-2 hidden min-h-[2em] w-[0.1rem] bg-gray-200 md:inline-block" />
+        <div className="hidden items-center justify-between md:flex">
+          <div className="align-center flex h-9 w-9 justify-center">
+            {!!currentUser?.profilePictureUrl ? (
+              <Image
+                src={`/${currentUser?.profilePictureUrl}`}
+                alt={currentUser?.username || "User Profile Picture"}
+                width={100}
+                height={50}
+                className="h-full rounded-full object-cover"
+              />
+            ) : (
+              <User className="h-6 w-6 cursor-pointer self-center rounded-full dark:text-white" />
+            )}
+          </div>
+          <span className="mx-3 text-gray-800 dark:text-white">
+            {currentUser?.username}
+          </span>
+          <SignOutButton>
+            <button className="hidden cursor-pointer rounded bg-blue-400 px-4 py-2 text-xs font-bold text-white hover:bg-blue-500 md:block">
+              Sign out
+            </button>
+          </SignOutButton>
+        </div>
       </div>
     </div>
   );

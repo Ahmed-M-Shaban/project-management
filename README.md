@@ -12,6 +12,7 @@ Project Management App is a comprehensive solution for organizing and tracking w
 - Multiple view options (board, list, table, timeline)
 - Priority-based task organization
 - Team and user management
+- Secure authentication with Clerk
 
 ## 🏗️ Architecture
 
@@ -26,6 +27,7 @@ Project Management App/
 ### Frontend
 
 - **Client Website**: Next.js 16 + TypeScript + Material-UI (MUI)
+- **Authentication**: Clerk
 - **State Management**: Redux Toolkit
 - **Data Visualization**: Recharts, Gantt-task-react
 - **Utilities**: date-fns, lodash, Lucide React icons
@@ -35,7 +37,56 @@ Project Management App/
 
 - **Server**: Node.js + Express.js + TypeScript
 - **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: Clerk JWT verification
 - **API Structure**: RESTful endpoints for all resources
+
+# 🔐 Authentication (Clerk)
+
+This project uses **Clerk** for secure user authentication and session management.
+
+Clerk provides:
+
+-   User sign-up and sign-in
+-   Secure session handling
+-   JWT token generation
+-   Authentication middleware
+-   Webhook events for syncing users with the backend database
+
+### Authentication Flow
+
+    User signs up / logs in
+    ↓
+    Clerk authentication
+    ↓
+    Clerk generates JWT token
+    ↓
+    Next.js client attaches token to API request
+    ↓
+    Express backend verifies token
+    ↓
+    Protected API route executes
+
+# 👤 User Synchronization (Clerk Webhooks)
+
+When a user registers, the application uses **Clerk Webhooks** to automatically create the user in the database.
+
+Event used:
+
+    user.created
+
+Flow:
+
+    User signs up
+    ↓
+    Clerk
+    ↓
+    Webhook event
+    ↓
+    Express server receives event
+    ↓
+    User created in PostgreSQL
+
+This keeps the database synchronized with Clerk users.
 
 ## 🚀 Quick Start
 
@@ -61,12 +112,58 @@ cd "Project Management App"
 NODE_ENV=development
 PORT=8000
 DATABASE_URL="postgresql://user:password@localhost:5432/projectmanagement"
+
+CLERK_SECRET_KEY=sk_test_xxxxxxxxxxxxxxxxxxxxxxx
+CLERK_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxxxxxx # if you don't know how to get it it's in configuration section
 ```
+
+#### Clerk Webhook Setup
+
+- Start Backend Server
+  ```
+    npm run dev
+  ```
+
+- Expose the Server Using ngrok
+  ```
+    ngrok http 8000
+  ```
+
+  Example public URL:
+  ```
+    https://abc123.ngrok-free.app
+  ```
+
+- Configure Clerk Webhook
+
+  Go to:
+    Clerk Dashboard → Webhooks → Add Endpoint
+
+  Add endpoint:
+    
+    https://abc123.ngrok-free.app/webhooks/clerk
+
+  Subscribe to events:
+  ```
+    user.created
+  ```
+
+- Add Webhook Secret to Server Environment
+  ```
+    CLERK_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxx
+  ```
 
 #### Client (.env.local)
 
 ```bash
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL=/
+NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/
+
+CLERK_SECRET_KEY=sk_test_xxxxxxxxxxxxxxxxx
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxxxxxxx
 ```
 
 ### 2. Setup Backend Server

@@ -1,6 +1,7 @@
 import { useGetTasksQuery } from "@/state/api";
 import Header from "@/components/Header";
 import TaskCard from "@/components/TaskCard";
+import LoadingSpinner from "@/components/Loading";
 
 type Props = {
   id: string;
@@ -14,7 +15,7 @@ const ListView = ({ id, setIsModalNewTaskOpen }: Props) => {
     error,
   } = useGetTasksQuery({ projectId: Number(id) });
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <LoadingSpinner />;
   if (error) return <div>An error occurred while fetching tasks </div>;
 
   return (

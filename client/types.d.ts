@@ -3,7 +3,7 @@ type User = {
   username: string;
   email: string;
   profilePictureUrl?: string;
-  cognitoId?: string;
+  clerkId?: string;
   teamId?: number;
 };
 

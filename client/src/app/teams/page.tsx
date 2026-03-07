@@ -25,6 +25,7 @@ import {
 } from "@mui/material";
 import { Download } from "lucide-react";
 import { useRef, useState } from "react";
+import LoadingSpinner from "@/components/Loading";
 
 const CustomToolbar = () => {
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
@@ -122,7 +123,7 @@ const Teams = () => {
   const { data: teams, isLoading, isError } = useGetTeamsQuery();
   const isDarkMode = useAppSelector((state) => state.global.isDarkMode);
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <LoadingSpinner />;
   if (isError) return <div>Error fetching users</div>;
 
   return (

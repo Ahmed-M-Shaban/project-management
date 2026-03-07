@@ -2,7 +2,7 @@
 
 import ModalNewTask from "@/app/projects/ModalNewTask";
 import { useAppSelector } from "@/app/redux";
-import { useGetTasksByUserQuery } from "@/state/api";
+import { useGetAuthUserQuery, useGetTasksByUserQuery } from "@/state/api";
 import { GridColDef } from "@mui/x-data-grid";
 import { useState } from "react";
 import Header from "@/components/Header";
@@ -72,13 +72,13 @@ const columns: GridColDef[] = [
 const ReusablePriorityPage = ({ priority }: Props) => {
   const [view, setView] = useState("list");
   const [isModalNewTaskOpen, setIsModalNewTaskOpen] = useState(false);
-  const userId = 2;
+  const { data: currentUser } = useGetAuthUserQuery();
   const {
     data: tasks,
     isLoading,
     isError: isTasksError,
-  } = useGetTasksByUserQuery(userId, {
-    skip: userId === null,
+  } = useGetTasksByUserQuery(currentUser?.userId || 0, {
+    skip: currentUser?.userId === null,
   });
   const isDarkMode = useAppSelector((state) => state.global.isDarkMode);
 

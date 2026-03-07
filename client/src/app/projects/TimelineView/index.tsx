@@ -3,6 +3,7 @@ import { useGetTasksQuery } from "@/state/api";
 import React, { useMemo, useState } from "react";
 import { DisplayOption, Gantt, ViewMode } from "gantt-task-react";
 import "gantt-task-react/dist/index.css";
+import LoadingSpinner from "@/components/Loading";
 
 type Props = {
   id: string;
@@ -47,7 +48,7 @@ const TimelineView = ({ id, setIsModalNewTaskOpen }: Props) => {
     }));
   };
 
-  if (isLoading) return <div>Loading....</div>;
+  if (isLoading) return <LoadingSpinner />;
   if (error) return <div>An error occurred while fetching tasks</div>;
 
   return (

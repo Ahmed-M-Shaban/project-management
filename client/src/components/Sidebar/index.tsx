@@ -2,7 +2,8 @@
 
 import { useAppDispatch, useAppSelector } from "@/app/redux";
 import { setIsSidebarCollapsed } from "@/state";
-import { useGetProjectsQuery } from "@/state/api";
+import { useGetAuthUserQuery, useGetProjectsQuery } from "@/state/api";
+import { SignOutButton } from "@clerk/nextjs";
 import {
   AlertCircle,
   AlertOctagon,
@@ -36,6 +37,10 @@ const Sidebar = () => {
     (state) => state.global.isSidebarCollapsed,
   );
 
+  const { data: currentUser } = useGetAuthUserQuery();
+
+  if (!currentUser) return null;
+
   const sidebarClassNames = `fixed z-40 flex h-full flex-col justify-between overflow-y-auto bg-white shadow-xl transition-all duration-300 md:w-64 dark:bg-black ${isSidebarCollapsed ? "w-0 hidden" : "w-64"}`;
 
   return (
@@ -44,7 +49,7 @@ const Sidebar = () => {
         {/* TOP LOGO */}
         <div className="z-50 flex min-h-16 w-64 items-center justify-between bg-white px-6 pt-3 dark:bg-black">
           <div className="text-xl font-bold text-gray-800 dark:text-white">
-            EDLIST
+            AS-APP
           </div>
           {isSidebarCollapsed ? null : (
             <button
@@ -140,6 +145,33 @@ const Sidebar = () => {
             />
           </>
         )}
+
+        {/* LOGOUT */}
+        <div className="z-50 flex w-64 flex-col items-center gap-4 bg-white px-8 py-4 md:hidden dark:bg-black">
+          <div className="flex w-full items-center">
+            <div className="align-center flex h-9 w-9 justify-center">
+              {!!currentUser?.profilePictureUrl ? (
+                <Image
+                  src={`/${currentUser?.profilePictureUrl}`}
+                  alt={currentUser?.username || "User Profile Picture"}
+                  width={100}
+                  height={50}
+                  className="h-6 rounded-full object-cover"
+                />
+              ) : (
+                <User className="h-6 w-6 cursor-pointer self-center rounded-full dark:text-white" />
+              )}
+            </div>
+            <span className="mx-3 text-gray-800 dark:text-white">
+              {currentUser?.username}
+            </span>
+            <SignOutButton>
+              <button className="self-start rounded bg-blue-400 px-4 py-2 text-xs font-bold text-white hover:bg-blue-500 md:block">
+                Sign out
+              </button>
+            </SignOutButton>
+          </div>
+        </div>
       </div>
     </div>
   );

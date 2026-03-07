@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { DataGrid } from "@mui/x-data-grid";
 import { GridColDef } from "@mui/x-data-grid";
 import { dataGridClassNames, dataGridSxStyles } from "@/app/lib/utils";
+import LoadingSpinner from "@/components/Loading";
 
 type Props = {
   id: string;
@@ -73,7 +74,7 @@ const TableView = ({ id, setIsModalNewTaskOpen }: Props) => {
     error,
   } = useGetTasksQuery({ projectId: Number(id) });
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <LoadingSpinner />;
   if (error) return <div>Ann error occurred while fetching tasks</div>;
 
   return (

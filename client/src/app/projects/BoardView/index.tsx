@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { DndProvider, useDrop, useDrag } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import Image from "next/image";
+import LoadingSpinner from "@/components/Loading";
 
 type BoardProps = {
   id: string;
@@ -25,7 +26,7 @@ const Board = ({ id, setIsModalNewTaskOpen }: BoardProps) => {
     await updateTaskStatus({ taskId, status: toStatus });
   };
 
-  if (isLoading) return <div>Loading....</div>;
+  if (isLoading) return <LoadingSpinner />;
   if (error) return <div>Error loading tasks</div>;
 
   return (
